@@ -1,26 +1,898 @@
 @import "tailwindcss";
 
+/* ===========================================================================
+   Northern Curiosity · Lewiston & Fairview, MI · design tokens
+   Everything comes off their Facebook cover, taken as one scene: a northern
+   Michigan sundown. Near-black wordmark (antlers for the O in NORTHERN, a
+   magnifying glass for the O in CURIOSITY) over a sky running from dusk at the
+   top to a low glow over dark hills, with "THRIFT STORE & MORE" in cream on a
+   dark plank. Every hex below is measured off the cover. (Brand locked with
+   Chris, 2026-11-29: palette "Dusk".)
+
+   The wordmark's near-black is all text and the buttons.
+   Dusk, the top of the sky, is the one deep field.
+   The low glow is the pop: open dots, today's hours, small marks. Sparingly.
+   Ember-ink carries the one emphasized phrase; ember itself is sky only.
+   The plank and its cream are the open sign and the THRIFT STORE & MORE tag.
+   On dusk, all text goes cream.
+   =========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The wordmark: all text, the buttons. 17:1 on the page. */
+  --lettering: #1c0500;
+
+  /* The plank under the wordmark, and its cream letters (7.9:1 on the plank). */
+  --plank: #432911;
+  --plank-cream: #eec282;
+
+  /* The sky, top to bottom. Dusk is the deep field; cream on it is 10:1. */
+  --dusk: #5e3135;
+  --dusk-rose: #8c3938;
+  --ember: #cd5840;
+  --orange: #eb7d3f;
+  --glow: #f2963e; /* the pop */
+  --glow-pale: #ffe2b0; /* the light cloud streaks */
+  --mountain: #b46842;
+
+  /* Ember deepened only so it reads as text on the page (5.4:1): the emphasized phrase. */
+  --ember-ink: #a9432f;
+
+  /* The page: the soft cream of the cover's plank letters, washed out. */
+  --page: #f7efe3;
+  --paper: #fcf8f1;
+  --line: #e5d5c0;
+  --muted: #6a5444; /* secondary text, 6.4:1 on the page */
+  --dusk-cream: #f7e3c4; /* text on dusk */
+
+  /* Kindling site conventions: theme (docs/site-conventions.md, in Pilot Light).
+     Kept here so a later Pilot Light hookup is easy; nothing reads them yet. */
+  --background: var(--page);
+  --foreground: var(--lettering);
+  --surface: var(--paper);
+  --border: var(--line);
+  --muted-foreground: var(--muted);
+  --brand: var(--lettering);
+  --brand-foreground: var(--plank-cream);
+  --font-body: var(--font-nunito-sans);
+  --font-heading: var(--font-crimson);
+  --outline: var(--line);
+  --outline-width: 1px;
+  --radius: 14px;
+  --radius-field: 8px;
+  --radius-button: 8px;
+  --shadow: 0 18px 40px -26px rgba(40, 20, 5, 0.45);
+  --shadow-button: 0 14px 24px -16px rgba(28, 5, 0, 0.75);
+  --brand-soft: #f3e2cc;
+  --brand-soft-foreground: var(--lettering);
+
+  /* The hero's sky: its height on phones (--hz) and on wide screens (--hzd). */
+  --hz: clamp(260px, 34vw, 480px);
+  --hzd: clamp(560px, 50vw, 760px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-lettering: var(--lettering);
+  --color-plank: var(--plank);
+  --color-plank-cream: var(--plank-cream);
+  --color-dusk: var(--dusk);
+  --color-dusk-cream: var(--dusk-cream);
+  --color-glow: var(--glow);
+  --color-ember-ink: var(--ember-ink);
+  --color-page: var(--page);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+
+  /* next/font variables, wired up in app/layout.tsx */
+  --font-display: var(--font-montserrat); /* the wordmark's lettering; headlines */
+  --font-heading: var(--font-crimson); /* section headings */
+  --font-hand: var(--font-shadows); /* hand accent, once or twice a page */
+  --font-body: var(--font-nunito-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Base ---------------------------------------------------------------- */
+
+@layer base {
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--lettering);
+  font-family: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tailwind v4 drops the pointer cursor; put it back on everything clickable. */
+a,
+button:not(:disabled),
+[role="button"],
+summary,
+label[for],
+select {
+  cursor: pointer;
+}
+
+/* iOS zooms into inputs under 16px. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1rem);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember-ink);
+  outline-offset: 3px;
+}
+}
+
+/* Component classes sit in the components layer, so Tailwind utilities
+   (hidden, sm:inline-flex, text colors…) can still override them. */
+@layer components {
+
+/* ---- Layout -------------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+
+/* ---- Type ---------------------------------------------------------------- */
+
+/* Small letterspaced caps: labels, nav buttons. The only all-caps besides the mark. */
+.label {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.76rem;
+}
+
+/* Headlines: the wordmark's heavy geometric face, mixed case, set tight. */
+.display {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Section headings. */
+.heading {
+  font-family: var(--font-crimson), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+/* The hand accent: like a price tag written in marker. Once or twice a page. */
+.hand {
+  font-family: var(--font-shadows), cursive;
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--ember-ink);
+}
+
+/* ---- Wordmark ------------------------------------------------------------ */
+/* Their letters in the matched face, their own antlers (traced from the cover)
+   for the O in NORTHERN, and their magnifying glass for the O in CURIOSITY. */
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: 0.015em;
+  color: inherit;
+}
+.wordmark-left {
+  align-items: flex-start;
+}
+.wordmark .line {
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+.wordmark .antlers {
+  display: block;
+  flex: none;
+  width: 1.62em;
+  height: 1.52em;
+  margin: 0 0.02em 0.04em;
+  background: currentColor;
+  -webkit-mask: url("/brand/antlers.png") center bottom / contain no-repeat;
+  mask: url("/brand/antlers.png") center bottom / contain no-repeat;
+}
+.wordmark .glass {
+  display: block;
+  flex: none;
+  width: 0.86em;
+  height: 0.72em;
+  margin: 0 0.04em 0.015em;
+  overflow: visible;
+}
+
+/* ---- Buttons: the plank -------------------------------------------------- */
+/* A dark rounded bar with cream letterspaced caps and the thin light edge
+   their lettering carries. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.95rem 1.45rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--lettering);
+  color: var(--plank-cream);
+  text-decoration: none;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--plank-cream) 28%, transparent),
+    0 14px 24px -16px rgba(28, 5, 0, 0.75);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  background: #2e1206;
+}
+.btn-line {
+  background: transparent;
+  color: var(--lettering);
+  box-shadow: inset 0 0 0 2px var(--lettering);
+}
+.btn-line:hover {
+  background: color-mix(in srgb, var(--lettering) 6%, transparent);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: 0.75rem 1.15rem;
+}
+
+/* ---- The plank: tag and open sign ---------------------------------------- */
+
+.plank {
+  background: var(--plank);
+  color: var(--plank-cream);
+  box-shadow: inset 0 0 0 1px rgba(238, 194, 130, 0.25);
+}
+.plank-tag {
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* The open sign: a second plank hung from the first on two chains. */
+.sign .chains {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2.2rem;
+}
+.sign .chains i {
+  display: block;
+  width: 6px;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(28, 5, 0, 0.75) 2px 7px, transparent 7px 9px);
+  border-radius: 3px;
+}
+.sign .board {
+  border-radius: 10px;
+  padding: 0.95rem 1.2rem 1rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(238, 194, 130, 0.25),
+    0 24px 30px -18px rgba(28, 5, 0, 0.8);
+}
+.sign .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.sign .row + .row {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(238, 194, 130, 0.3);
+}
+.sign .town {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+.sign .state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+.sign .closed .state {
+  font-size: 1.02rem;
+  opacity: 0.9;
+}
+
+/* The open dot: the glow when open, an empty ring when closed. */
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 30%, transparent);
+}
+.closed .dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(238, 194, 130, 0.6);
+}
+/* on the cream page the closed ring is drawn in the muted brown */
+.closed .dot-on-light {
+  box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+/* ---- Antler rule: the divider -------------------------------------------- */
+
+.antler-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ember-ink);
+}
+.antler-rule::before,
+.antler-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.antler-rule i {
+  width: 2.1rem;
+  height: 2rem;
+  background: currentColor;
+  -webkit-mask: url("/brand/antlers.png") center / contain no-repeat;
+  mask: url("/brand/antlers.png") center / contain no-repeat;
+}
+
+/* ---- Sundown: the horizon and the section edges --------------------------- */
+
+.sundown {
+  display: block;
+  width: 100%;
+  margin-bottom: -3px; /* the next section paints over the last pixels: no seam */
+}
+.sundown-edge {
+  height: clamp(110px, 12vw, 180px);
+}
+
+/* ---- Hours lists --------------------------------------------------------- */
+
+.hours {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.hours > div {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.hours .off {
+  opacity: 0.6;
+}
+/* today's hours, found with the glass */
+.hours .today {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--glow);
+}
+/* on the cream page the glow is too light to read, so today goes ember-ink */
+.hours-light .today {
+  color: var(--ember-ink);
+}
+.hours .today svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  overflow: visible;
+}
+
+/* ---- Lens: a find seen through their magnifying glass --------------------- */
+
+/* The photo sits inside the ring of their glass (components/Glass.tsx, the
+   "lens" weight: ring centered at 44%, inner radius 34.5% of the box). */
+.lens {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.lens-photo {
+  position: absolute;
+  left: 9.5%;
+  top: 9.5%;
+  width: 69%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+}
+.lens-photo img {
+  transition: transform 0.5s ease;
+}
+.lens:hover .lens-photo img,
+.lens:focus-visible .lens-photo img {
+  transform: scale(1.12);
+}
+/* the glint on the glass */
+.lens-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(55% 40% at 30% 24%, rgba(255, 255, 255, 0.3), transparent 62%);
+  pointer-events: none;
+}
+.lens > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--lettering);
+  filter: drop-shadow(0 16px 18px rgba(28, 5, 0, 0.35));
+  pointer-events: none;
+}
+
+/* ---- Home: the hero and its horizon --------------------------------------- */
+/* Their words on the page, their mark with the open sign beside them, and the
+   sundown rising behind both (the way the cover's sky sits behind the wordmark).
+   Phones: the mark sits under the copy and the sign hangs across the hills into
+   the shops section. Wide screens: side by side, the sign hangs under the tag. */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  overflow-x: clip;
+  padding-top: 2rem;
+}
+.hero-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.hero-copy {
+  padding-bottom: 2.5rem;
+}
+.hero-copy h1 {
+  font-size: clamp(3rem, 6.6vw, 5.6rem);
+}
+.hero-copy .hand {
+  display: block;
+  margin-bottom: 1rem;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+.hero-copy .lede {
+  max-width: 27rem;
+  margin: 1.4rem 0 2.1rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+/* "found!": the glass stands in for the o, the device from their wordmark */
+.found {
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--ember-ink);
+}
+.found svg {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin: 0 0.03em 0 0.035em;
+  vertical-align: -0.03em;
+  overflow: visible;
+}
+
+.lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0 calc(var(--hz) * 0.1);
+}
+/* the low sun behind the mark, soft */
+.lockup::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  z-index: -1;
+  width: 130%;
+  aspect-ratio: 1.6;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 34%, transparent), color-mix(in srgb, var(--ember) 10%, transparent) 55%, transparent 75%);
+}
+.lockup .wordmark {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+}
+.lockup .plank-tag {
+  margin-top: 0.9rem;
+  font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+}
+.lockup .sign {
+  position: absolute;
+  top: calc(100% - var(--hz) * 0.1);
+  left: 50%;
+  width: min(19rem, 88%);
+  transform: translateX(-50%) rotate(-2.5deg);
+  transform-origin: top center;
+}
+.lockup .sign .chains {
+  height: calc(var(--hz) * 0.3);
+}
+
+.horizon-narrow {
+  position: relative;
+  z-index: 1;
+  height: var(--hz);
+  margin-top: calc(var(--hz) * -0.72);
+}
+.horizon-wide {
+  display: none;
+}
+
+/* the section the sign hangs into */
+.shops {
+  position: relative;
+  z-index: 1;
+  padding: 7.5rem 0 5.5rem;
+}
+
+@media (min-width: 1000px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .hero-copy {
+    padding-bottom: 5rem;
+  }
+  /* the line under the headline sits on the glow here, so it goes full ink */
+  .hero-copy .lede {
+    color: var(--lettering);
+  }
+  .lockup {
+    align-self: center;
+    padding-bottom: 0;
+  }
+  .lockup .sign {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: rotate(-2.5deg);
+  }
+  .lockup .sign .chains {
+    height: 2.4rem;
+  }
+  .horizon-narrow {
+    display: none;
+  }
+  /* a tall sky across the whole hero; its hills land just under the buttons */
+  .horizon-wide {
+    display: block;
+    position: relative;
+    z-index: 1;
+    height: var(--hzd);
+    margin-top: calc(var(--hzd) * -1 + 70px);
+    /* On very wide screens the drawing crops from the top (it never stretches),
+       which would cut off its soft top edge. Fade the top here instead, so the
+       sky always rises out of the page with no hard line. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 38%);
+  }
+  .shops {
+    padding-top: 2.5rem;
+  }
+}
+
+/* ---- Shop: the gallery and the full-size viewer ---------------------------- */
+
+/* Matted photos at their own shape, in loose columns like a wall of finds. */
+.shop-grid {
+  columns: 1;
+  column-gap: 2rem;
+}
+@media (min-width: 640px) {
+  .shop-grid {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .shop-grid {
+    columns: 3;
+    column-gap: 2.5rem;
+  }
+}
+.shop-item {
+  break-inside: avoid;
+  margin-bottom: 2.5rem;
+}
+.shop-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 26px 44px -30px rgba(60, 20, 5, 0.7),
+    0 12px 20px -16px rgba(60, 20, 5, 0.4);
+  transition: transform 0.2s ease;
+}
+.shop-photo img {
+  border-radius: 2px;
+}
+.shop-photo:hover {
+  transform: translateY(-2px);
+}
+/* the "look closer" badge: their glass on the plank */
+.shop-look {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--plank);
+  color: var(--plank-cream);
+  box-shadow: 0 8px 16px -8px rgba(20, 5, 0, 0.8);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.shop-look svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  margin: -2px 0 0 -2px;
+}
+@media (hover: hover) {
+  .shop-look {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  .shop-photo:hover .shop-look,
+  .shop-photo:focus-visible .shop-look {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The view toggle: two plank segments in a cream track. */
+.view-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.view-toggle button:hover {
+  color: var(--lettering);
+}
+.view-toggle button[aria-pressed="true"] {
+  background: var(--lettering);
+  color: var(--plank-cream);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--plank-cream) 28%, transparent);
+}
+
+/* The finds as chips: pick one to see its photo. */
+.chip {
+  min-height: 40px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--lettering);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--lettering);
+}
+.chip[aria-pressed="true"] {
+  background: var(--lettering);
+  border-color: var(--lettering);
+  color: var(--plank-cream);
+}
+
+/* The gallery's frame: a cream mat with a soft shadow, crowned with their antlers. */
+.gallery-mat {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 34px 56px -34px rgba(60, 20, 5, 0.75),
+    0 14px 24px -18px rgba(60, 20, 5, 0.45);
+}
+.gallery-crown {
+  position: absolute;
+  top: -1.4rem;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 12px -8px rgba(60, 20, 5, 0.6);
+}
+.gallery-crown i {
+  width: 1.8rem;
+  height: 1.7rem;
+  background: var(--ember-ink);
+  -webkit-mask: url("/brand/antlers.png") center / contain no-repeat;
+  mask: url("/brand/antlers.png") center / contain no-repeat;
+}
+.shop-photo-plain {
+  border: 0;
+  padding: 0;
+}
+.shop-photo-plain .shop-look {
+  right: 12px;
+  bottom: 12px;
+}
+@media (hover: hover) {
+  .shop-photo-plain:hover .shop-look,
+  .shop-photo-plain:focus-visible .shop-look {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--dusk) 96%, black);
+  color: var(--dusk-cream);
+}
+.viewer-frame {
+  position: relative;
+  flex: 1;
+  margin: 1rem 1rem 0;
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+}
+.viewer-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--plank);
+  color: var(--plank-cream);
+  box-shadow: inset 0 0 0 1px rgba(238, 194, 130, 0.25);
+}
+.viewer-btn:hover {
+  background: #54361a;
+}
+
+/* ---- Forms ---------------------------------------------------------------- */
+
+/* The form sits on a cream mat, like the photos. */
+.form-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 30px 50px -34px rgba(60, 20, 5, 0.6);
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field > span {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--lettering);
+  font: inherit;
+  font-size: max(16px, 1rem); /* iOS zooms into anything smaller */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field textarea {
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--lettering);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--ember-ink);
+}
+.field-error {
+  font-style: normal;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ember-ink);
+}
+
+} /* end @layer components */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

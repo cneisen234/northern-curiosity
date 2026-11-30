@@ -1,0 +1,17 @@
+{
+  "_note": "Five-star reviews only (Chris, 2026-11-29/30: 'only 5 star reviews are acceptable', 'use the 2 5 star reviews'). Both are from their Google Maps listing for the Lewiston shop, read 2026-11-29, rated 5 stars there. Quoted word for word; Dale's last sentence (about clothing prices) and Barnacle Bill's emoji are left off. Barnacle Bill's review names an owner, 'Brian', which the business hasn't confirmed: flagged for Chris.",
+  "reviews": [
+    {
+      "quote": "It was nice and clean, filled with nice items not a lot of junk. The space was very pleasant and did not smell of old clothes. I went to both locations and had similar experiences.",
+      "name": "Dale N.",
+      "source": "Google review",
+      "stars": 5
+    },
+    {
+      "quote": "The store is under new ownership. Owner “Brian” was both friendly & courteous! I’ve noticed more merchandise on shelves since the change. There’s more organization and ya gotta checkout the back corner area (seemed kinda home like decor). Stop in & see what’s new. He’s planning on expanding soon as well!!!",
+      "name": "Barnacle Bill",
+      "source": "Google review",
+      "stars": 5
+    }
+  ]
+}

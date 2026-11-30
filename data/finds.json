@@ -1,0 +1,18 @@
+{
+  "_note": "Photos of what's in the shop, from their Facebook (saved by Chris, 2026-11-29). Captions and alt text describe only what's in the shot. The photos don't say which shop (Lewiston or Fairview) they were taken in, so no town is named. Order: the order they show on the Shop page.",
+  "finds": [
+    { "src": "/photos/cabin-corner-antlers.webp", "width": 1200, "height": 1600, "caption": "Antlers & sleds", "alt": "Plaid armchairs, a set of antlers, old sleds and fishing rods in the shop" },
+    { "src": "/photos/decoys-and-cubbies.webp", "width": 1200, "height": 1600, "caption": "Duck decoys", "alt": "Duck decoys on a wooden cubby shelf with an old lodge sign and a chalkboard" },
+    { "src": "/photos/stop-sign-and-old-signs.webp", "width": 1600, "height": 1200, "caption": "Old road signs", "alt": "An old stop sign and a yellow arrow sign beside a sled and a metal box" },
+    { "src": "/photos/enamelware-and-picnic-basket.webp", "width": 1600, "height": 1200, "caption": "Enamelware", "alt": "Enamelware, painted trays and a picnic basket on a wooden table" },
+    { "src": "/photos/vintage-tv-cabinet.webp", "width": 1200, "height": 1600, "caption": "Old TV cabinet", "alt": "An old wooden TV cabinet with its doors open" },
+    { "src": "/photos/steins-and-barware.webp", "width": 1600, "height": 1200, "caption": "Steins & barware", "alt": "Beer steins, copper mugs and glass decanters on a small table" },
+    { "src": "/photos/rustic-boots-and-dresser.webp", "width": 1200, "height": 1600, "caption": "Boots & a carved dresser", "alt": "Cowboy boots and a hat on a carved wooden dresser" },
+    { "src": "/photos/matchbook-jar-and-glassware.webp", "width": 1200, "height": 1600, "caption": "Matchbooks & glassware", "alt": "A big jar of matchbooks with a cap on top, crystal glasses and ashtrays" },
+    { "src": "/photos/jewelry-and-purses.webp", "width": 1200, "height": 1600, "caption": "Jewelry & purses", "alt": "Necklaces and purses hanging on a wall beside a jewelry cabinet" },
+    { "src": "/photos/dishes-and-kitchenware.webp", "width": 1600, "height": 1200, "caption": "Dishes", "alt": "Shelves of dishes, cups, bowls and plates" },
+    { "src": "/photos/framed-art-and-mirrors.webp", "width": 1200, "height": 1600, "caption": "Framed art & mirrors", "alt": "Framed pictures and a mirror on a wall, with more frames leaning below" },
+    { "src": "/photos/comics-and-dresser.webp", "width": 1200, "height": 1600, "caption": "Comic books", "alt": "Bagged comic books on an old wooden dresser" },
+    { "src": "/photos/clothing-racks.webp", "width": 1200, "height": 1600, "caption": "Clothing racks", "alt": "Racks of jeans and clothing down a long aisle of the shop" }
+  ]
+}
