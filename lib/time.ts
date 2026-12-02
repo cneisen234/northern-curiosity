@@ -38,7 +38,7 @@ export function shopStatus(hours: WeekHours, date: Date): ShopStatus {
   const { day, hour } = michiganNow(date);
   const today = hours[day];
   if (today && hour >= today[0] && hour < today[1]) return { open: true, text: `Open till ${clock(today[1])}`, sign: `Till ${clock(today[1])}` };
-  if (today && hour < today[0]) return { open: false, text: `Opens ${clock(today[0])}`, sign: clock(today[0]) };
+  if (today && hour < today[0]) return { open: false, text: `Opens ${clock(today[0])}`, sign: `Today ${clock(today[0])}` };
   for (let offset = 1; offset <= 7; offset++) {
     const d = (day + offset) % 7;
     const h = hours[d];
