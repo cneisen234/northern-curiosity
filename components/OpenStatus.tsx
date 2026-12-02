@@ -37,7 +37,9 @@ export function OpenSign({ className = "" }: { className?: string }) {
               <span className="town">{s.town}</span>
               <span className="state">
                 {status ? <i className="dot" aria-hidden="true" /> : null}
-                {status ? status.text : "Open hours"}
+                {/* the dot says open/closed to the eye; this says it to a screen reader */}
+                {status ? <span className="sr-only">{status.open ? "Open, " : "Closed, "}</span> : null}
+                {status ? status.sign : "Hours"}
               </span>
             </div>
           );

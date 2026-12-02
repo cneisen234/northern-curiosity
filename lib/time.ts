@@ -30,19 +30,24 @@ export function clock(h: number) {
   return `${hour12}${mins ? `:${String(mins).padStart(2, "0")}` : ""}${whole % 24 >= 12 ? "pm" : "am"}`;
 }
 
-export type ShopStatus = { open: boolean; text: string };
+/** text: "Open till 5pm" / "Opens Thu 11am". sign: the same without "Open/Opens",
+ *  for the open sign, where the dot already says open (glow) or closed (ring). */
+export type ShopStatus = { open: boolean; text: string; sign: string };
 
 export function shopStatus(hours: WeekHours, date: Date): ShopStatus {
   const { day, hour } = michiganNow(date);
   const today = hours[day];
-  if (today && hour >= today[0] && hour < today[1]) return { open: true, text: `Open till ${clock(today[1])}` };
-  if (today && hour < today[0]) return { open: false, text: `Opens ${clock(today[0])}` };
+  if (today && hour >= today[0] && hour < today[1]) return { open: true, text: `Open till ${clock(today[1])}`, sign: `Till ${clock(today[1])}` };
+  if (today && hour < today[0]) return { open: false, text: `Opens ${clock(today[0])}`, sign: clock(today[0]) };
   for (let offset = 1; offset <= 7; offset++) {
     const d = (day + offset) % 7;
     const h = hours[d];
-    if (h) return { open: false, text: `Opens ${offset === 1 ? "tomorrow" : DAY_SHORT[d]} ${clock(h[0])}` };
+    if (h) {
+      const when = `${offset === 1 ? "tomorrow" : DAY_SHORT[d]} ${clock(h[0])}`;
+      return { open: false, text: `Opens ${when}`, sign: when.charAt(0).toUpperCase() + when.slice(1) };
+    }
   }
-  return { open: false, text: "Closed" };
+  return { open: false, text: "Closed", sign: "Closed" };
 }
 
 /** Hours listed Wednesday first, the way the week runs for these shops. */
